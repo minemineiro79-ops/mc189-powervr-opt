@@ -1,0 +1,21 @@
+name: Build ARMv7 Binary
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: armv7-linux-androideabi
+      - run: cargo build --release --target armv7-linux-androideabi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mc189_opt_armv7
+          path: target/armv7-linux-androideabi/release/mc189_opt
+          
